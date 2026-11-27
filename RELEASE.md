@@ -44,7 +44,7 @@ Status as of 2026-11-27. Nothing below is marked done unless it was run on the r
 **Passing checks**
 - [x] Automated suite: 172 passed (2026-11-27, Python 3.11.9, Windows 11 Home 26200, source tree)
 - [ ] Automated suite on the release commit
-- [ ] Credential scan of the first commit (working tree scanned 2026-11-27: no keys, tokens or private keys found; there is no earlier Git history)
+- [x] Credential scan before the first commit (2026-11-27: no keys, tokens or private keys found; local repo started at commit 82bd016, no earlier history)
 
 **Hardware checks (still to do, on the packaged build)**
 - [ ] Real printed markers detected and tracked on the physical wheel
