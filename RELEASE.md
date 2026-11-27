@@ -38,7 +38,10 @@ Status as of 2026-11-27. Nothing below is marked done unless it was run on the r
 
 **Version**
 - [x] Rebuilt the portable folder from the cleaned source (2026-11-27, `Build.ps1`)
-- [ ] Record the commit, tag `v0.1.2` (or the bumped version), and SHA-256 checksums of the release zips
+- [x] Candidate zips built from commit 7bd7831 (2026-11-27), checksums in `dist/SHA256SUMS.txt`:
+  - `CardboardDrive-Windows-x64.zip` (139.1 MiB): `3532cfb7b323affb0468e2becc86d53df79aadf864cd4ffb173fd0b87fe73529`
+  - `CardboardDrive-source.zip` (5.7 MiB): `c4bf4b40332a4fae93750bbab721b409b9063e4a90eb8a2e42b770c050da9942`
+- [ ] Tag `v0.1.2` (or the bumped version) only after the hardware checks pass on this build. Rebuild and re-record checksums if anything changes
 - [x] Previous build and zips kept in `dist/rollback-2026-11-26/`
 
 **Passing checks**
