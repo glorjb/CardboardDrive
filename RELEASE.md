@@ -67,7 +67,7 @@ Status as of 2026-11-27. Nothing below is marked done unless it was run on the r
 - [x] MediaPipe model terms confirmed; third-party notices added to the build
 - [x] `docs/VALIDATION.md` 0.1.1 "no pedal output" line marked as 0.1.1-only
 - [ ] `tools/smoke_frozen.py` needs `py-spy`, which is not in `requirements-dev.txt`
-- [ ] Create the public GitHub repository (ask first; nothing pushed yet)
+- [x] Public repository created and main pushed: https://github.com/glorjb/CardboardDrive (2026-11-27). No release or tag yet
 
 **Download**
 - [ ] Portable zip attached to a GitHub release, with checksums (ask before publishing)
