@@ -18,7 +18,7 @@ Version 0.1.1 preserves center through occlusion and removes the old uncondition
 
 ## Left/right jitter
 
-Enable Adaptive anti-jitter smoothing in Tuning and start at 80 ms. Increase toward 120 ms for more stabilization. This filters both the displayed steering angle and the output axis; Diagnostics retains the raw angle for comparison. Use correct measured geometry: this mounted wheel is 32 mm black squares and 71 mm from the wheel center to each square's center. The app now restores applied settings automatically. Amber marker outlines mean codes were read but are not currently used for steering; green outlines mean valid tracked markers. Improving lighting, flatness, apparent marker size, and lens calibration improves the underlying measurement rather than just filtering its noise.
+Enable Adaptive anti-jitter smoothing in Tuning and start at 80 ms. Increase toward 120 ms for more stabilization. This filters both the displayed steering angle and the output axis; Diagnostics retains the raw angle for comparison. Use your measured geometry. For example, the sample `Mounted wheel` profile uses 32 mm black squares at 71 mm from the wheel center to each square's center. The app now restores applied settings automatically. Amber marker outlines mean codes were read but are not currently used for steering; green outlines mean valid tracked markers. Improving lighting, flatness, apparent marker size, and lens calibration improves the underlying measurement rather than just filtering its noise.
 
 ## Wheel does not turn the game
 

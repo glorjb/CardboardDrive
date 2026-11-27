@@ -42,6 +42,7 @@ Status as of 2026-11-27. Nothing below is marked done unless it was run on the r
   - `CardboardDrive-Windows-x64.zip` (139.1 MiB): `3532cfb7b323affb0468e2becc86d53df79aadf864cd4ffb173fd0b87fe73529`
   - `CardboardDrive-source.zip` (5.7 MiB): `c4bf4b40332a4fae93750bbab721b409b9063e4a90eb8a2e42b770c050da9942`
 - [ ] Tag `v0.1.2` (or the bumped version) only after the hardware checks pass on this build. Rebuild and re-record checksums if anything changes
+- [ ] Docs changed after the candidate build (`docs/TROUBLESHOOTING.md` wording, new `docs/HARDWARE_TESTS.md`); app code is unchanged. Rebuild before tagging so the portable docs match
 - [x] Previous build and zips kept in `dist/rollback-2026-11-26/`
 
 **Passing checks**
@@ -51,7 +52,7 @@ Status as of 2026-11-27. Nothing below is marked done unless it was run on the r
 - [ ] Automated suite on the tagged release commit
 - [x] Credential scan before the first commit (2026-11-27: no keys, tokens or private keys found; local repo started at commit 1da166f, no earlier history)
 
-**Hardware checks (still to do, on the packaged build)**
+**Hardware checks (still to do, on the packaged build; steps and pass conditions in `docs/HARDWARE_TESTS.md`)**
 - [ ] Real printed markers detected and tracked on the physical wheel
 - [ ] Centering: set center, wheel at rest reads 0
 - [ ] Range: full left and right locks map to full axis travel in Windows game controllers and in BeamNG.drive
@@ -60,20 +61,29 @@ Status as of 2026-11-27. Nothing below is marked done unless it was run on the r
 - [ ] Stale-input neutralization: steering and pedals return to neutral when tracking stops
 - [ ] Tilt pedals: gas and brake work in BeamNG.drive
 - [ ] Open-palm pedals: gas and brake work in BeamNG.drive
+- [ ] Steering in BeamNG.drive: a few minutes of driving, direction correct and usable
 - [ ] Normal exit: axes centered and vJoy released
 - [ ] Packaged launch on a clean Windows user account (no Python, no dev environment)
 
 **Remaining issues**
 - [x] MediaPipe model terms confirmed; third-party notices added to the build
 - [x] `docs/VALIDATION.md` 0.1.1 "no pedal output" line marked as 0.1.1-only
-- [ ] `tools/smoke_frozen.py` needs `py-spy`, which is not in `requirements-dev.txt`
+- [x] `py-spy` added to `requirements-dev.txt` for `tools/smoke_frozen.py`
 - [x] Public repository created and main pushed: https://github.com/glorjb/CardboardDrive (2026-11-27). No release or tag yet
 
 **Download**
 - [ ] Portable zip attached to a GitHub release, with checksums (ask before publishing)
 
 **Approved description**
-- [ ] Umut approves the README/portfolio description: what it does, how it works, the evidence, and the limits above
+- [ ] Umut approves the description below (draft, 2026-11-27). Fill the evidence line from the hardware results; do not use it before then.
+
+> **CardboardDrive** turns a cardboard disc with four printed markers into an analog steering wheel for Windows games.
+>
+> A webcam tracks the markers. The app works out how far the wheel is turned and sends that as a steering axis through the vJoy virtual controller. Tipping the wheel forward or back can work the gas and brake, or you can use open-palm gestures instead. Everything runs locally; camera frames are not saved or uploaded.
+>
+> Tested: [fill in after hardware checks — BeamNG.drive, webcam model, Windows build, which pedal modes passed].
+>
+> Limits: needs Windows, a webcam, printed markers and the separately installed vJoy driver. No force feedback and no XInput, so games that only accept Xbox-style controllers will not see it. Other DirectInput games may work but are untested. Portable beta, unsigned.
 
 **Media**
 - [ ] Not started. Video work begins after the build passes the hardware checks.
