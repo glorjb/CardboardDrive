@@ -36,8 +36,9 @@ class SimulatedController:
 
 def vjoy_paths() -> list[Path]:
     paths = []
-    if os.environ.get("CARDBOARDDRIVE_VJOY_DLL"):
-        paths.append(Path(os.environ["CARDBOARDDRIVE_VJOY_DLL"]))
+    for var in ("DRIVEBOARD_VJOY_DLL", "CARDBOARDDRIVE_VJOY_DLL"):   # old name still works
+        if os.environ.get(var):
+            paths.append(Path(os.environ[var]))
     for root in (os.environ.get("ProgramW6432", "C:/Program Files"), os.environ.get("ProgramFiles", "C:/Program Files")):
         paths.extend([Path(root) / "vJoy/x64/vJoyInterface.dll", Path(root) / "vJoy/vJoyInterface.dll"])
     return list(dict.fromkeys(paths))

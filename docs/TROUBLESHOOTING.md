@@ -2,7 +2,7 @@
 
 ## Webcam unavailable
 
-Check the laptop's camera shutter and camera-disable key. Close camera users such as conferencing, streaming, or browser applications. In Windows, review Camera privacy permissions for desktop applications yourself; CardboardDrive does not modify them. Try a manual camera index. Capture tries DirectShow then MSMF, and automatic selection probes indices 0 through 4. If a backend blocks while opening/closing, wait and retry; an independent watchdog centers output during a stalled capture. Restart the app if a camera driver never returns.
+Check the laptop's camera shutter and camera-disable key. Close camera users such as conferencing, streaming, or browser applications. In Windows, review Camera privacy permissions for desktop applications yourself; DriveBoard does not modify them. Try a manual camera index. Capture tries DirectShow then MSMF, and automatic selection probes indices 0 through 4. If a backend blocks while opening/closing, wait and retry; an independent watchdog centers output during a stalled capture. Restart the app if a camera driver never returns.
 
 ## Markers missing or low confidence
 
@@ -34,7 +34,7 @@ The processing metric excludes webcam exposure and buffering. Add light to short
 
 ## Logs, profiles, packaging
 
-Use Diagnostics to export a local text report or open `%LOCALAPPDATA%/CardboardDrive`. Logs rotate at approximately 1 MB with three backups. Reports can include local paths and device details; inspect them before sharing. The app does not upload reports. Corrupt/unsupported profiles are rejected. Calibration center and turn count do not survive app/source restarts. To use another source checkout, regenerate its local environment with Install.cmd. For portable builds, keep `_internal` beside CardboardDrive.exe; copying the EXE alone is insufficient.
+Use Diagnostics to export a local text report or open `%LOCALAPPDATA%/DriveBoard`. Logs rotate at approximately 1 MB with three backups. Reports can include local paths and device details; inspect them before sharing. The app does not upload reports. Corrupt/unsupported profiles are rejected. Calibration center and turn count do not survive app/source restarts. To use another source checkout, regenerate its local environment with Install.cmd. For portable builds, keep `_internal` beside DriveBoard.exe; copying the EXE alone is insufficient.
 
 If Windows rejects the signed controller driver, do not disable security features. Record the Windows version, the driver's error, and the official installer log, then investigate support for that exact build. A driver restart or reboot may be necessary after installation. The app's normal stop/close centers the axis and relinquishes vJoy. A forced process kill, machine suspension, or kernel failure cannot provide the same guarantee; stop the vehicle before closing the app.
 

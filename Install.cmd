@@ -15,7 +15,7 @@ if not exist "%~dp0.venv\Scripts\python.exe" (
 if errorlevel 1 goto failed
 "%~dp0.venv\Scripts\python.exe" -m pip install -r requirements.txt
 if errorlevel 1 goto failed
-echo CardboardDrive is ready. Open Launch CardboardDrive.cmd.
+echo DriveBoard is ready. Open Launch DriveBoard.cmd.
 exit /b 0
 :failed
 echo Dependency installation failed. Review the error above.

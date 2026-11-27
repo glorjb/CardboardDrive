@@ -1,0 +1,24 @@
+DriveBoard 0.1.3 (portable beta) - formerly CardboardDrive
+by Umut Kadir Akman - umutakman.com - source: github.com/glorjb/CardboardDrive
+
+A cardboard disc with four printed markers becomes an analog steering wheel for Windows games.
+A webcam tracks the markers; DriveBoard sends the steering (and optional gas/brake) through the
+vJoy virtual controller. Everything runs on your PC: camera frames are not saved or uploaded.
+
+TRY IT WITHOUT ANY HARDWARE
+  Double-click "Launch Demo.cmd". It runs the tracking on a simulated camera. It can't steer games.
+
+TO STEER A GAME
+  1. Install the vJoy 2.2.2.0 driver (signed build for Windows 10/11):
+     https://github.com/BrunnerInnovation/vJoy/releases/tag/v2.2.2.0
+     Open "Configure vJoy" and give device 1 the X, Y and Z axes.
+  2. Print the four markers from the "printables" folder at 100% / actual size and stick them on a
+     flat cardboard disc (Marker Studio in the app can make a set for your own wheel size).
+  3. Double-click DriveBoard.exe. It isn't signed, so Windows may say it protected your PC:
+     click "More info", then "Run anyway".
+  4. Open the camera, hold the wheel level and press "Set center", then connect vJoy in Diagnostics.
+     Full steps: docs\SETUP.md and docs\BEAMNG.md.
+
+LIMITS
+  Windows only. No force feedback and no XInput, so games that only accept Xbox-style controllers
+  won't see it. Tested with BeamNG.drive. Keep the whole DriveBoard folder together (_internal is needed).

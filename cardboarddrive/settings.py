@@ -9,7 +9,12 @@ import re
 
 
 def data_dir() -> Path:
-    path = Path(os.environ.get("LOCALAPPDATA", Path.home())) / "CardboardDrive"
+    base = Path(os.environ.get("LOCALAPPDATA", Path.home()))
+    path = base / "DriveBoard"
+    old = base / "CardboardDrive"                      # the app was called CardboardDrive up to 0.1.2
+    if not path.exists() and old.is_dir():
+        import shutil
+        shutil.copytree(old, path)              # keep profiles and calibration from before the rename
     path.mkdir(parents=True, exist_ok=True)
     return path
 

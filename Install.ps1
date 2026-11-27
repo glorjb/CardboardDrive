@@ -18,6 +18,6 @@ if (-not (Test-Path -LiteralPath '.venv\Scripts\python.exe')) {
 if ($LASTEXITCODE -ne 0) { throw 'pip setup failed.' }
 & '.\.venv\Scripts\python.exe' -m pip install -r requirements.txt
 if ($LASTEXITCODE -ne 0) { throw 'Dependency installation failed.' }
-Write-Host 'CardboardDrive is ready. Open Launch CardboardDrive.cmd.' -ForegroundColor Green
+Write-Host 'DriveBoard is ready. Open Launch DriveBoard.cmd.' -ForegroundColor Green
 Write-Host 'No controller drivers or Windows security settings were changed.'
 

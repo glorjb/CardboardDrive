@@ -1,3 +1,3 @@
 @echo off
-call "%~dp0Launch CardboardDrive.cmd" --demo
+call "%~dp0Launch DriveBoard.cmd" --demo
 

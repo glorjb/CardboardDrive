@@ -1,10 +1,10 @@
-# CardboardDrive
+# DriveBoard
 
 A native Windows application that tracks four printed ArUco markers on a cardboard wheel and feeds a continuous analog steering axis to vJoy. There is no keyboard steering emulation. The six-page PySide6 interface includes live camera overlays, steering instruments, a calibration wizard, response tuning, printable markers, profiles, and diagnostics.
 
 ## Launch
 
-Double-click **Launch CardboardDrive.cmd**. It prefers the updated `dist/0.1.2/CardboardDrive/CardboardDrive.exe`, falls back to the original build, then to the local Python environment. Close the old app before restarting so it releases the webcam and vJoy. **Launch Demo.cmd** starts the optical demo, which renders genuine ArUco images and processes them through the actual detector. The simulated output backend needs no driver and does not control games.
+Double-click **Launch DriveBoard.cmd**. It prefers the updated `dist/0.1.3/DriveBoard/DriveBoard.exe`, falls back to the original build, then to the local Python environment. Close the old app before restarting so it releases the webcam and vJoy. **Launch Demo.cmd** starts the optical demo, which renders genuine ArUco images and processes them through the actual detector. The simulated output backend needs no driver and does not control games.
 
 For source installation, double-click **Install.cmd**. It installs Python packages into `.venv`; it does not install drivers. Requires Windows x64 and Python 3.11 or newer (validated here with Python 3.11). The portable build requires no Python installation. Keep its `_internal` directory beside the executable.
 
@@ -19,7 +19,7 @@ For source installation, double-click **Install.cmd**. It installs Python packag
 
 Read [setup](docs/SETUP.md), [BeamNG configuration](docs/BEAMNG.md), [troubleshooting](docs/TROUBLESHOOTING.md), and [driver/game research](docs/RESEARCH.md).
 
-`profiles/` holds sample configuration. `Mounted wheel.json` is the developer's wheel: **32 mm black squares, 71 mm marker-center radius** (55 mm from the wheel center to the inner black edge, plus 16 mm). `BeamNG.drive.json` uses the default printable layout. Measure your own wheel and set its values in Marker Studio. Settings restore automatically from `%LOCALAPPDATA%/CardboardDrive/last-session.json`. The only environment setting is the optional `CARDBOARDDRIVE_VJOY_DLL` (see [setup](docs/SETUP.md)).
+`profiles/` holds sample configuration. `Mounted wheel.json` is the developer's wheel: **32 mm black squares, 71 mm marker-center radius** (55 mm from the wheel center to the inner black edge, plus 16 mm). `BeamNG.drive.json` uses the default printable layout. Measure your own wheel and set its values in Marker Studio. Settings restore automatically from `%LOCALAPPDATA%/DriveBoard/last-session.json`. The only environment setting is the optional `DRIVEBOARD_VJOY_DLL` (the old `CARDBOARDDRIVE_VJOY_DLL` still works) (see [setup](docs/SETUP.md)).
 
 ## Steering behavior
 
@@ -45,7 +45,7 @@ The real output adapter calls the native vJoy SDK with explicit C signatures, va
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 .\.venv\Scripts\python.exe -m pytest -q
 .\.venv\Scripts\python.exe -m cardboarddrive --demo
-.\.venv\Scripts\python.exe -m PyInstaller --noconfirm --distpath dist/0.1.2 CardboardDrive.spec
+.\.venv\Scripts\python.exe -m PyInstaller --noconfirm --distpath dist/0.1.2 DriveBoard.spec
 ```
 
 `requirements.txt` supplies compatible dependency ranges. `requirements-lock.txt` records the validated Windows development environment. `Build.ps1` additionally runs tests and copies the guides/printables into the portable folder. The application executable is unsigned. The installation scripts do not alter Windows security settings or execution policy.
@@ -61,7 +61,7 @@ The real output adapter calls the native vJoy SDK with explicit C signatures, va
 - `runtime.py`: worker-thread capture, latest-frame mailbox, synthetic optical source.
 - `widgets.py`, `app.py`: native Qt instruments and the six-page desktop UI.
 
-New pedal, gesture, telemetry, or controller backends can attach at the runtime/controller boundary without changing marker geometry or the steering model. Settings and rotating logs live in `%LOCALAPPDATA%/CardboardDrive`. No network connection is required to run the application.
+New pedal, gesture, telemetry, or controller backends can attach at the runtime/controller boundary without changing marker geometry or the steering model. Settings and rotating logs live in `%LOCALAPPDATA%/DriveBoard`. No network connection is required to run the application.
 
 
 ## Palm gas and brake (0.1.2)

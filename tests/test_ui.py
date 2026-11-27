@@ -55,7 +55,7 @@ def test_six_pages_demo_center_and_output(tmp_path, monkeypatch):
         window.pedal_mode_combo.setCurrentIndex(1)
         window.swap_pedals_check.setChecked(True)
         from cardboarddrive.settings import Profile
-        saved = Profile.load(tmp_path / "CardboardDrive" / "last-session.json")
+        saved = Profile.load(tmp_path / "DriveBoard" / "last-session.json")
         assert saved.board.marker_mm == 32 and saved.board.radius_mm == 71
         assert saved.tuning.smoothing_ms == 100
         assert saved.tuning.adaptive_smoothing

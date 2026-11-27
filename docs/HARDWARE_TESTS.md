@@ -1,8 +1,8 @@
 # Hardware release tests
 
-Run these on the packaged build (`dist/<version>/CardboardDrive/CardboardDrive.exe`), not the source environment. Write the result, date and any notes next to each test, then tick the matching item in `RELEASE.md`. A test passes only if every pass condition holds.
+Run these on the packaged build (`dist/<version>/DriveBoard/DriveBoard.exe`), not the source environment. Write the result, date and any notes next to each test, then tick the matching item in `RELEASE.md`. A test passes only if every pass condition holds.
 
-Setup for all tests: signed vJoy 2.2.2.0, device 1 with X, Y and Z axes. Open `joy.cpl` (Windows Game Controllers) > vJoy Device > Properties to watch the axes. In CardboardDrive, Diagnostics > vJoy / DirectInput > device 1 > Connect backend. Default tuning, loss mode **neutral**.
+Setup for all tests: signed vJoy 2.2.2.0, device 1 with X, Y and Z axes. Open `joy.cpl` (Windows Game Controllers) > vJoy Device > Properties to watch the axes. In DriveBoard, Diagnostics > vJoy / DirectInput > device 1 > Connect backend. Default tuning, loss mode **neutral**.
 
 Record once: Windows version and build, webcam model, marker size and center radius, lighting.
 
@@ -72,12 +72,12 @@ Pass: steering is usable and direction is correct; note range used, smoothing, a
 
 1. With output enabled and the wheel off-center, close the app with the window close button.
 
-Pass: X returns to center (and Y/Z release) before the app closes, and joy.cpl shows the device free (a new CardboardDrive start can connect to it without a "busy" error).
+Pass: X returns to center (and Y/Z release) before the app closes, and joy.cpl shows the device free (a new DriveBoard start can connect to it without a "busy" error).
 
 ## 11. Packaged launch on a clean Windows user
 
 1. Create a separate local Windows user with no Python or dev tools on its PATH. vJoy is installed system-wide, so it is available.
-2. Copy `CardboardDrive-Windows-x64.zip`, check its SHA-256 against `dist/SHA256SUMS.txt`, and extract it.
-3. Start `CardboardDrive.exe`, then repeat a short version of tests 1, 2 and 10.
+2. Copy `DriveBoard-Windows-x64.zip`, check its SHA-256 against `dist/SHA256SUMS.txt`, and extract it.
+3. Start `DriveBoard.exe`, then repeat a short version of tests 1, 2 and 10.
 
-Pass: the app starts without errors or missing-DLL messages (an unsigned-app SmartScreen prompt is expected; note it). The demo (`CardboardDrive.exe --demo`) also runs. Steering reaches joy.cpl.
+Pass: the app starts without errors or missing-DLL messages (an unsigned-app SmartScreen prompt is expected; note it). The demo (`DriveBoard.exe --demo`) also runs. Steering reaches joy.cpl.

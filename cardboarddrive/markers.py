@@ -48,7 +48,7 @@ def export_markers(folder: Path, config: BoardConfig) -> list[Path]:
     pdf_path = folder / "thermal-markers.pdf"
     page_h = actual_mm + 27
     pdf = canvas.Canvas(str(pdf_path), pagesize=(config.paper_mm * mm, page_h * mm))
-    pdf.setTitle("CardboardDrive - four thermal markers - print at actual size")
+    pdf.setTitle("DriveBoard - four thermal markers - print at actual size")
     for marker_id, position in zip(IDS, POSITIONS):
         img = Image.fromarray(marker_image(marker_id, px, margin))
         png = folder / f"marker-{marker_id}-{position.lower()}.png"
@@ -78,9 +78,9 @@ def export_markers(folder: Path, config: BoardConfig) -> list[Path]:
 def export_guide(path: Path, config: BoardConfig, actual_mm: float):
     from reportlab.lib.pagesizes import A4
     pdf = canvas.Canvas(str(path), pagesize=A4)
-    pdf.setTitle("CardboardDrive marker placement guide")
+    pdf.setTitle("DriveBoard marker placement guide")
     pdf.setFont("Helvetica-Bold", 20)
-    pdf.drawString(18 * mm, 276 * mm, "CARDBOARDDRIVE")
+    pdf.drawString(18 * mm, 276 * mm, "DRIVEBOARD")
     pdf.setFont("Helvetica", 11)
     pdf.drawString(18 * mm, 267 * mm, "Marker placement / camera-facing side / schematic")
     cx, cy, scale = 105 * mm, 162 * mm, min(165 / config.diameter_mm, 0.65) * mm

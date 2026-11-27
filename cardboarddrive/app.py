@@ -97,7 +97,7 @@ def panel(title):
 class MainWindow(QMainWindow):
     def __init__(self, demo=False):
         super().__init__()
-        self.setWindowTitle("CardboardDrive | Optical steering")
+        self.setWindowTitle("DriveBoard | Optical steering")
         self.resize(1280, 850)
         self.setMinimumSize(1000, 710)
         self.profile = Profile()
@@ -136,7 +136,7 @@ class MainWindow(QMainWindow):
         sidebar.setFixedWidth(204)
         side = QVBoxLayout(sidebar)
         side.setContentsMargins(14, 28, 14, 18)
-        side.addWidget(label("CARDBOARD\nDRIVE", "brand"))
+        side.addWidget(label("DRIVE\nBOARD", "brand"))
         side.addWidget(label("OPTICAL STEERING SYSTEM", "eyebrow"))
         side.addSpacing(30)
         self.nav = QListWidget()
@@ -799,9 +799,9 @@ class MainWindow(QMainWindow):
     def diagnostic_text(self):
         snap = self.runtime.snapshot()
         paths = "\n".join(f"  {'FOUND' if p.is_file() else 'missing'}  {p}" for p in vjoy_paths())
-        log_path = data_dir() / "cardboarddrive.log"
+        log_path = data_dir() / "driveboard.log"
         logs = log_path.read_text(encoding="utf-8", errors="replace")[-6000:] if log_path.exists() else "No log entries."
-        return (f"CardboardDrive {__version__}\n{platform.platform()}\nPython {platform.python_version()} / OpenCV {cv2.__version__}\n\n"
+        return (f"DriveBoard {__version__}\n{platform.platform()}\nPython {platform.python_version()} / OpenCV {cv2.__version__}\n\n"
                 f"Backend: {self.pump.controller.name}\nArmed: {self.pump.armed}\nAxis sent: {self.pump.sent:+.4f}\nBackend error: {self.pump.error or 'none'}\n"
                 f"Watchdog timeout: {self.pump.timeout * 1000:.0f} ms\nRecovery: unique rotation candidates within maximum turn speed; center retained\n\n"
                 f"Camera: {snap.camera_name}\nSource: {self.runtime.source}\nCamera status: {snap.message or 'OK'}\n"
@@ -817,7 +817,7 @@ class MainWindow(QMainWindow):
         self.diagnostics.setPlainText(self.diagnostic_text())
 
     def export_report(self):
-        path, _ = QFileDialog.getSaveFileName(self, "Export local diagnostics", "cardboarddrive-diagnostics.txt", "Text (*.txt)")
+        path, _ = QFileDialog.getSaveFileName(self, "Export local diagnostics", "driveboard-diagnostics.txt", "Text (*.txt)")
         if path:
             Path(path).write_text(self.diagnostic_text(), encoding="utf-8")
 
@@ -906,14 +906,14 @@ class MainWindow(QMainWindow):
 
 
 def configure_logging():
-    handler = RotatingFileHandler(data_dir() / "cardboarddrive.log", maxBytes=1_000_000, backupCount=3, encoding="utf-8")
+    handler = RotatingFileHandler(data_dir() / "driveboard.log", maxBytes=1_000_000, backupCount=3, encoding="utf-8")
     handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(name)s: %(message)s"))
     logging.getLogger().setLevel(logging.INFO)
     logging.getLogger().addHandler(handler)
 
 
 def main():
-    parser = argparse.ArgumentParser(description="CardboardDrive optical steering")
+    parser = argparse.ArgumentParser(description="DriveBoard optical steering")
     parser.add_argument("--demo", action="store_true", help="Start with synthetic ArUco camera frames and simulated controller")
     parser.add_argument("--check-hand-model", type=Path, help=argparse.SUPPRESS)
     args = parser.parse_args()
@@ -929,7 +929,7 @@ def main():
         return
     configure_logging()
     app = QApplication(sys.argv[:1])
-    app.setApplicationName("CardboardDrive")
+    app.setApplicationName("DriveBoard")
     app.setStyle("Fusion")
     app.setStyleSheet(STYLE)
     window = MainWindow(demo=args.demo)

@@ -11,17 +11,17 @@ from cardboarddrive import __version__
 from cardboarddrive.settings import Profile, BoardConfig
 
 root = Path(__file__).resolve().parents[1]
-exe = root / "dist" / __version__ / "CardboardDrive/CardboardDrive.exe"
+exe = root / "dist" / __version__ / "DriveBoard/DriveBoard.exe"
 spy = root / ".venv/Scripts/py-spy.exe"
 assert exe.is_file() and spy.is_file()
-with tempfile.TemporaryDirectory(prefix="CardboardDrive-smoke-") as folder:
+with tempfile.TemporaryDirectory(prefix="DriveBoard-smoke-") as folder:
     env = {**os.environ, "QT_QPA_PLATFORM": "offscreen", "LOCALAPPDATA": folder}
     hand_report = Path(folder) / "hand-model-check.txt"
     check = subprocess.run([str(exe), "--check-hand-model", str(hand_report)], env=env,
                            capture_output=True, timeout=45, creationflags=subprocess.CREATE_NO_WINDOW)
     assert check.returncode == 0 and hand_report.is_file(), (check.returncode, check.stderr)
     print(hand_report.read_text(encoding="utf-8"))
-    Profile(board=BoardConfig(marker_mm=32, radius_mm=71)).save(Path(folder) / "CardboardDrive/last-session.json")
+    Profile(board=BoardConfig(marker_mm=32, radius_mm=71)).save(Path(folder) / "DriveBoard/last-session.json")
     err_path = Path(folder) / "stderr.txt"
     with err_path.open("w", encoding="utf-8") as stderr:
         process = subprocess.Popen([str(exe), "--demo"], cwd=exe.parent, env=env,
@@ -29,7 +29,7 @@ with tempfile.TemporaryDirectory(prefix="CardboardDrive-smoke-") as folder:
                                    creationflags=subprocess.CREATE_NO_WINDOW)
         try:
             deadline = time.monotonic() + 8
-            log = Path(folder) / "CardboardDrive/cardboarddrive.log"
+            log = Path(folder) / "DriveBoard/driveboard.log"
             while not log.exists() and process.poll() is None and time.monotonic() < deadline:
                 time.sleep(0.1)
             time.sleep(1)

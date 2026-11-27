@@ -2,7 +2,7 @@
 
 ## Application
 
-Close the old app, then open `Launch CardboardDrive.cmd` or `dist/0.1.2/CardboardDrive/CardboardDrive.exe`. The launcher prefers version 0.1.2. To install source dependencies, open `Install.cmd`. No administrator rights are needed for Python package installation into the project environment. Source dependencies are NumPy, OpenCV contrib, PySide6, ReportLab, Pillow, and MediaPipe. Do not install both opencv-python and opencv-contrib-python into the same environment.
+Close the old app, then open `Launch DriveBoard.cmd` or `dist/0.1.3/DriveBoard/DriveBoard.exe`. The launcher prefers version 0.1.3. To install source dependencies, open `Install.cmd`. No administrator rights are needed for Python package installation into the project environment. Source dependencies are NumPy, OpenCV contrib, PySide6, ReportLab, Pillow, and MediaPipe. Do not install both opencv-python and opencv-contrib-python into the same environment.
 
 Start with **Launch Demo.cmd** if the markers are not printed yet. Set center, enable simulated output, drag the slider, try automatic sweep, and hide three markers. Every displayed result comes from actual detection on synthetic camera frames. The app blocks enabling vJoy with the synthetic source.
 
@@ -10,7 +10,7 @@ Start with **Launch Demo.cmd** if the markers are not printed yet. Set center, e
 
 Research identified [BrunnerInnovation vJoy 2.2.2.0](https://github.com/BrunnerInnovation/vJoy/releases/tag/v2.2.2.0) as the signed Windows 10/11 build referenced by the njz3 fork. That release states Microsoft attestation signing; this is not a guarantee for every Windows build or security policy. The release maintainer states that ongoing maintenance resources are limited. Do not use old unsigned or test-signed builds, disable Secure Boot, or turn off Memory Integrity to make a driver work.
 
-Download `vJoySetup_v2.2.2.0_Win10_Win11.exe` from that release page. CardboardDrive does not include or redistribute it. When the developer checked it, its Authenticode signature was valid and identified **Brunner Elektronik AG**, with this SHA-256:
+Download `vJoySetup_v2.2.2.0_Win10_Win11.exe` from that release page. DriveBoard does not include or redistribute it. When the developer checked it, its Authenticode signature was valid and identified **Brunner Elektronik AG**, with this SHA-256:
 
 ```
 EF569A3105CD301B89580F18F60C66B339E95296ACF2C0DFCAF4B4BBF8AB68FE
@@ -18,11 +18,11 @@ EF569A3105CD301B89580F18F60C66B339E95296ACF2C0DFCAF4B4BBF8AB68FE
 
 1. Run the official signed installer deliberately and accept the Windows administrator prompt. Reboot if requested. Do not change security settings if Windows blocks it; export diagnostics instead.
 2. Open **Configure vJoy**. Configure device **1** with **X, Y, and Z axes** enabled for steering, gas, and brake. Y/Z are optional when palm pedals are disabled. Disable force feedback for this use.
-3. In CardboardDrive **Diagnostics**, select **vJoy / DirectInput**, device 1, and **Connect backend**. A busy device is owned by another feeder; close that feeder before reconnecting.
+3. In DriveBoard **Diagnostics**, select **vJoy / DirectInput**, device 1, and **Connect backend**. A busy device is owned by another feeder; close that feeder before reconnecting.
 4. Open the real webcam, calibrate center, enable output, and open **Windows game controllers**. Select vJoy, Properties, and confirm smooth proportional X movement and a centered axis when stopped.
 5. Bind this analog axis in the game. Do not use left/right keyboard bindings for steering.
 
-The application looks for the x64 `vJoyInterface.dll` under `C:/Program Files/vJoy/x64` and `C:/Program Files/vJoy`. For a custom installation, set the process/user environment variable `CARDBOARDDRIVE_VJOY_DLL` to the absolute path of your trusted x64 SDK DLL. The app uses the driver already installed on the machine. It never downloads, installs, updates, or enables drivers itself.
+The application looks for the x64 `vJoyInterface.dll` under `C:/Program Files/vJoy/x64` and `C:/Program Files/vJoy`. For a custom installation, set the process/user environment variable `DRIVEBOARD_VJOY_DLL` (or the older `CARDBOARDDRIVE_VJOY_DLL`) to the absolute path of your trusted x64 SDK DLL. The app uses the driver already installed on the machine. It never downloads, installs, updates, or enables drivers itself.
 
 ## Print and attach
 
