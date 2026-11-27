@@ -38,7 +38,7 @@ Status as of 2026-11-27. Nothing below is marked done unless it was run on the r
 
 **Version**
 - [x] Rebuilt the portable folder from the cleaned source (2026-11-27, `Build.ps1`)
-- [x] Candidate zips built from commit 7bd7831 (2026-11-27), checksums in `dist/SHA256SUMS.txt`:
+- [x] Candidate zips built from commit ce177ab (2026-11-27), checksums in `dist/SHA256SUMS.txt`:
   - `CardboardDrive-Windows-x64.zip` (139.1 MiB): `3532cfb7b323affb0468e2becc86d53df79aadf864cd4ffb173fd0b87fe73529`
   - `CardboardDrive-source.zip` (5.7 MiB): `c4bf4b40332a4fae93750bbab721b409b9063e4a90eb8a2e42b770c050da9942`
 - [ ] Tag `v0.1.2` (or the bumped version) only after the hardware checks pass on this build. Rebuild and re-record checksums if anything changes
@@ -49,7 +49,7 @@ Status as of 2026-11-27. Nothing below is marked done unless it was run on the r
 - [x] Automated suite during the rebuild: 172 passed
 - [x] Packaged-build smoke test (`tools/smoke_frozen.py`, offscreen, simulated output): bundled hand model loads, demo tracking and controller watchdog run, saved settings load. This does not use a webcam, vJoy or a game.
 - [ ] Automated suite on the tagged release commit
-- [x] Credential scan before the first commit (2026-11-27: no keys, tokens or private keys found; local repo started at commit 82bd016, no earlier history)
+- [x] Credential scan before the first commit (2026-11-27: no keys, tokens or private keys found; local repo started at commit 1da166f, no earlier history)
 
 **Hardware checks (still to do, on the packaged build)**
 - [ ] Real printed markers detected and tracked on the physical wheel
