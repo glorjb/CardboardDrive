@@ -1,0 +1,80 @@
+# CardboardDrive first release
+
+## Definition
+
+| Item | Decision |
+| - | - |
+| Version | 0.1.2, **portable Windows beta** (public beta). Source install is the fallback. If hardware testing leads to code changes, bump the version before tagging. |
+| Tested game | BeamNG.drive (not yet driven; see checklist) |
+| Pedal modes | Wheel tilt (continuous, default) and Open palms. Each must pass its own in-game check before it is listed as supported. If one fails, ship without it and say so. |
+| Windows | Windows 11 x64. Developed and checked only on Windows 11 Home build 26200. Windows 10 x64 is untested. |
+| Requirements | Webcam; four printed ArUco markers (IDs 0–3, 4x4 dictionary, printables in `output/markers/`) on a flat cardboard disc; signed vJoy 2.2.2.0 installed separately, device 1 with X/Y/Z axes. |
+| Without hardware | `Launch Demo.cmd` / `--demo` runs the optical demo with the simulated output backend. No driver or wheel needed; it cannot control games. |
+| Code license | MIT (`LICENSE`) |
+
+### Bundled or required third-party parts
+
+| Part | In release? | Terms | Status |
+| - | - | - | - |
+| MediaPipe Hand Landmarker model (`cardboarddrive/assets/hand_landmarker.task`) | Bundled | MediaPipe is Apache-2.0. Model terms are in Google's model card (link in `cardboarddrive/assets/README.md`). | Confirm the model's own terms before release |
+| vJoy 2.2.2.0 driver | **Not bundled.** Users download it from the BrunnerInnovation release page linked in `docs/SETUP.md`. | Upstream terms | Not redistributed. The local installer copy is kept in `.private/vendor-installers/`, outside the repo |
+| Qt / PySide6 | Bundled in the portable folder as separate DLLs | LGPLv3 | Add the LGPL notice and a Qt source pointer to the portable folder |
+| OpenCV, NumPy, Pillow, ReportLab, MediaPipe runtime | Bundled in the portable folder | Apache-2.0 / BSD / MIT-CMU / BSD / Apache-2.0 | Collect license files into one third-party notices file |
+| Printable markers, profiles, docs | Bundled | Project files, MIT | OK |
+
+### Known limits
+
+- No force feedback.
+- No XInput backend. Output is vJoy (DirectInput) only, so games that need XInput (for example Forza) are not supported.
+- vJoy DirectInput compatibility depends on the game and its configuration. Only the game named above is a release target.
+- Palm pedals are on/off gestures with a ramp, not pressure-sensitive. Tilt pedals use the camera's pitch estimate, not a measured angle.
+- Tracking needs a rigid, flat board, decent light and at least one fully visible marker (two for pedals). Full turns made while all markers are hidden cannot be recovered.
+- A forced process kill or system crash cannot guarantee the vJoy axes are neutralized.
+- The executable is unsigned. The whole portable folder (`_internal`) is required.
+
+## Release checklist
+
+Status as of 2026-11-27. Nothing below is marked done unless it was run on the release build. Hardware items need Umut to run them and confirm.
+
+**Version**
+- [ ] Rebuild the portable folder and both zips from the current source (the zips in `dist/` predate the 2026-11-27 source cleanup and still contain the old README wording)
+- [ ] Record the commit, tag `v0.1.2` (or the bumped version), and SHA-256 checksums of the release zips
+- [ ] Keep the previous build available for rollback
+
+**Passing checks**
+- [x] Automated suite: 172 passed (2026-11-27, Python 3.11.9, Windows 11 Home 26200, source tree)
+- [ ] Automated suite on the release commit
+- [ ] Credential scan of the first commit (working tree scanned 2026-11-27: no keys, tokens or private keys found; there is no earlier Git history)
+
+**Hardware checks (still to do, on the packaged build)**
+- [ ] Real printed markers detected and tracked on the physical wheel
+- [ ] Centering: set center, wheel at rest reads 0
+- [ ] Range: full left and right locks map to full axis travel in Windows game controllers and in BeamNG.drive
+- [ ] Occlusion: covering markers by hand keeps or recovers tracking as documented
+- [ ] Camera unplug during a session: output neutralizes, app recovers or reports clearly
+- [ ] Stale-input neutralization: steering and pedals return to neutral when tracking stops
+- [ ] Tilt pedals: gas and brake work in BeamNG.drive
+- [ ] Open-palm pedals: gas and brake work in BeamNG.drive
+- [ ] Normal exit: axes centered and vJoy released
+- [ ] Packaged launch on a clean Windows user account (no Python, no dev environment)
+
+**Remaining issues**
+- [ ] Confirm MediaPipe model terms; add third-party notices (Qt LGPL and others) to the portable folder
+- [ ] `docs/VALIDATION.md` 0.1.1 section still says "no pedal output"; mark it as historical or update it
+- [ ] Create the public GitHub repository (ask first; nothing pushed yet)
+
+**Download**
+- [ ] Portable zip attached to a GitHub release, with checksums (ask before publishing)
+
+**Approved description**
+- [ ] Umut approves the README/portfolio description: what it does, how it works, the evidence, and the limits above
+
+**Media**
+- [ ] Not started. Video work begins after the build passes the hardware checks.
+
+## Source tree notes
+
+- `.gitignore` covers environments, caches, build output, release zips, `tmp/`, logs, recordings, `.private/` and local editor/env files.
+- Personal reference photos were moved from `.codex-attachments/` to `.private/reference-photos/` (ignored, not deleted).
+- Sample configuration: `profiles/BeamNG.drive.json` (default printable layout) and `profiles/Mounted wheel.json` (the developer's 32 mm / 71 mm wheel). The only environment setting is the optional `CARDBOARDDRIVE_VJOY_DLL`.
+- Machine-specific wording ("saved on this machine", "your reported size") was removed from `README.md` and `docs/SETUP.md`. `tools/package.py` now takes the version from the package instead of a hard-coded path.

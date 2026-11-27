@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "name": "BeamNG.drive",
+  "tuning": {
+    "total_range": 540.0,
+    "deadzone": 0.015,
+    "sensitivity": 1.0,
+    "exponent": 1.0,
+    "smoothing_ms": 35.0,
+    "invert": false,
+    "max_output": 1.0,
+    "loss_timeout_ms": 250.0,
+    "loss_mode": "neutral",
+    "max_speed_dps": 1000.0,
+    "min_confidence": 0.3,
+    "left_lock": null,
+    "right_lock": null
+  },
+  "board": {
+    "diameter_mm": 250.0,
+    "marker_mm": 38.0,
+    "radius_mm": 55.0,
+    "paper_mm": 58.0,
+    "dpi": 203
+  },
+  "mirror": true
+}

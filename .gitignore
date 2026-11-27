@@ -1,0 +1,30 @@
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# Build output and release archives
+build/
+dist/
+*.zip
+
+# Scratch output, logs, recordings
+tmp/
+*.log
+*.mp4
+*.mkv
+*.mov
+
+# Personal reference photos and third-party installers (kept locally, not published)
+.private/
+.codex-attachments/
+installers/
+
+# Local configuration and editor state
+.env
+.env.*
+.vscode/
+.idea/

@@ -1,0 +1,14 @@
+{
+  "dictionary": "DICT_4X4_50",
+  "ids": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "diameter_mm": 250.0,
+  "marker_mm_requested": 38.0,
+  "marker_mm_printed": 38.28768472906404,
+  "radius_mm": 55.0,
+  "orientation": "All UP arrows point to TOP of wheel when neutral"
+}

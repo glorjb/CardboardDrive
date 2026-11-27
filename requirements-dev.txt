@@ -1,0 +1,5 @@
+-r requirements.txt
+pytest>=8,<10
+pyinstaller>=6.12,<7
+PyMuPDF>=1.25,<2
+
