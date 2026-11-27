@@ -23,7 +23,7 @@ Updated Dashboard, Tuning, and Diagnostics were rendered offscreen and visually 
 
 ## Remaining physical acceptance checks
 
-Print at actual size, measure and attach the four markers to your measured cardboard, then verify clockwise/counterclockwise accuracy, calibration, practical tilt/occlusion handling, and comfortable locks with the actual laptop setup. Bind the vJoy axis and drive in BeamNG. None of the listed games is marked as physically tested with this app. Forza/XInput support is deferred. There is no force feedback or pedal output.
+Print at actual size, measure and attach the four markers to your measured cardboard, then verify clockwise/counterclockwise accuracy, calibration, practical tilt/occlusion handling, and comfortable locks with the actual laptop setup. Bind the vJoy axis and drive in BeamNG. None of the listed games is marked as physically tested with this app. Forza/XInput support is deferred. There is no force feedback. (Written for 0.1.1; 0.1.2 adds camera pedal output on vJoy Y/Z, described below.)
 
 The portable executable is unsigned; its full folder is required. Drivers are installed separately and are not bundled inside the executable. The included source, tests, installation/build scripts, dependency files, marker assets, and guides allow rebuilding and inspection.
 

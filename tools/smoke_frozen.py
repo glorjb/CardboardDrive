@@ -7,10 +7,11 @@ import tempfile
 import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from cardboarddrive import __version__
 from cardboarddrive.settings import Profile, BoardConfig
 
 root = Path(__file__).resolve().parents[1]
-exe = root / "dist/0.1.2/CardboardDrive/CardboardDrive.exe"
+exe = root / "dist" / __version__ / "CardboardDrive/CardboardDrive.exe"
 spy = root / ".venv/Scripts/py-spy.exe"
 assert exe.is_file() and spy.is_file()
 with tempfile.TemporaryDirectory(prefix="CardboardDrive-smoke-") as folder:

@@ -13,6 +13,8 @@ $appFolder = Join-Path $versionDist 'CardboardDrive'
 if ($LASTEXITCODE -ne 0) { throw 'Packaging failed.' }
 Copy-Item -LiteralPath 'README.md' -Destination (Join-Path $appFolder 'README.md') -Force
 Copy-Item -LiteralPath 'LICENSE' -Destination (Join-Path $appFolder 'LICENSE.txt') -Force
+& $pythonExe tools/third_party_notices.py --out (Join-Path $appFolder 'THIRD_PARTY_NOTICES.txt')
+if ($LASTEXITCODE -ne 0) { throw 'Third-party notices failed.' }
 Copy-Item -LiteralPath 'docs' -Destination (Join-Path $appFolder 'docs') -Recurse -Force
 Copy-Item -LiteralPath 'output\markers' -Destination (Join-Path $appFolder 'printables') -Recurse -Force
 Copy-Item -LiteralPath 'profiles' -Destination (Join-Path $appFolder 'profiles') -Recurse -Force

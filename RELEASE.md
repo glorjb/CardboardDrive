@@ -16,10 +16,10 @@
 
 | Part | In release? | Terms | Status |
 | - | - | - | - |
-| MediaPipe Hand Landmarker model (`cardboarddrive/assets/hand_landmarker.task`) | Bundled | MediaPipe is Apache-2.0. Model terms are in Google's model card (link in `cardboarddrive/assets/README.md`). | Confirm the model's own terms before release |
+| MediaPipe Hand Landmarker model (`cardboarddrive/assets/hand_landmarker.task`) | Bundled | Apache-2.0, as stated in Google's model card (linked in `cardboarddrive/assets/README.md`). The card's out-of-scope uses include surveillance and identity recognition. | Confirmed 2026-11-27. SHA-256 matches the bundled file |
 | vJoy 2.2.2.0 driver | **Not bundled.** Users download it from the BrunnerInnovation release page linked in `docs/SETUP.md`. | Upstream terms | Not redistributed. The local installer copy is kept in `.private/vendor-installers/`, outside the repo |
-| Qt / PySide6 | Bundled in the portable folder as separate DLLs | LGPLv3 | Add the LGPL notice and a Qt source pointer to the portable folder |
-| OpenCV, NumPy, Pillow, ReportLab, MediaPipe runtime | Bundled in the portable folder | Apache-2.0 / BSD / MIT-CMU / BSD / Apache-2.0 | Collect license files into one third-party notices file |
+| Qt / PySide6 | Bundled in the portable folder as separate DLLs | LGPLv3 | Notice and source links in `THIRD_PARTY_NOTICES.txt` |
+| OpenCV, NumPy, Pillow, ReportLab, MediaPipe runtime and their dependencies (27 packages) | Bundled in the portable folder | Apache-2.0 / BSD / MIT-CMU / BSD / Apache-2.0 and others | `tools/third_party_notices.py` writes `THIRD_PARTY_NOTICES.txt` into each build |
 | Printable markers, profiles, docs | Bundled | Project files, MIT | OK |
 
 ### Known limits
@@ -37,13 +37,15 @@
 Status as of 2026-11-27. Nothing below is marked done unless it was run on the release build. Hardware items need Umut to run them and confirm.
 
 **Version**
-- [ ] Rebuild the portable folder and both zips from the current source (the zips in `dist/` predate the 2026-11-27 source cleanup and still contain the old README wording)
+- [x] Rebuilt the portable folder from the cleaned source (2026-11-27, `Build.ps1`)
 - [ ] Record the commit, tag `v0.1.2` (or the bumped version), and SHA-256 checksums of the release zips
-- [ ] Keep the previous build available for rollback
+- [x] Previous build and zips kept in `dist/rollback-2026-11-26/`
 
 **Passing checks**
 - [x] Automated suite: 172 passed (2026-11-27, Python 3.11.9, Windows 11 Home 26200, source tree)
-- [ ] Automated suite on the release commit
+- [x] Automated suite during the rebuild: 172 passed
+- [x] Packaged-build smoke test (`tools/smoke_frozen.py`, offscreen, simulated output): bundled hand model loads, demo tracking and controller watchdog run, saved settings load. This does not use a webcam, vJoy or a game.
+- [ ] Automated suite on the tagged release commit
 - [x] Credential scan before the first commit (2026-11-27: no keys, tokens or private keys found; local repo started at commit 82bd016, no earlier history)
 
 **Hardware checks (still to do, on the packaged build)**
@@ -59,8 +61,9 @@ Status as of 2026-11-27. Nothing below is marked done unless it was run on the r
 - [ ] Packaged launch on a clean Windows user account (no Python, no dev environment)
 
 **Remaining issues**
-- [ ] Confirm MediaPipe model terms; add third-party notices (Qt LGPL and others) to the portable folder
-- [ ] `docs/VALIDATION.md` 0.1.1 section still says "no pedal output"; mark it as historical or update it
+- [x] MediaPipe model terms confirmed; third-party notices added to the build
+- [x] `docs/VALIDATION.md` 0.1.1 "no pedal output" line marked as 0.1.1-only
+- [ ] `tools/smoke_frozen.py` needs `py-spy`, which is not in `requirements-dev.txt`
 - [ ] Create the public GitHub repository (ask first; nothing pushed yet)
 
 **Download**
